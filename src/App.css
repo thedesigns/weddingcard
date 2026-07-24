@@ -186,6 +186,12 @@
 /* =========================================
    FLOATING WHATSAPP BUTTON
    ========================================= */
+@keyframes floatBtn {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+
 .floating-whatsapp-btn {
   position: fixed;
   bottom: 25px;
@@ -202,10 +208,12 @@
   z-index: 1000;
   transition: all 0.3s ease;
   cursor: pointer;
+  animation: floatBtn 2.5s ease-in-out infinite;
 }
 
 .floating-whatsapp-btn:hover {
-  transform: scale(1.1) translateY(-2px);
+  transform: scale(1.1);
+  animation: none;
   box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
 }
 
