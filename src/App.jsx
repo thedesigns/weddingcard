@@ -17,6 +17,25 @@ export default function App() {
     setShowMain(true);
   };
 
+  const handleShare = async () => {
+    const shareData = {
+      title: 'Wedding Invitation – MA Muhammad Riswan & Fathima Ashraf',
+      text: 'You are cordially invited to our wedding on August 16, 2026. Please click the link to view the invitation!',
+      url: window.location.href,
+    };
+
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+      } catch (err) {
+        console.log('Error sharing:', err);
+      }
+    } else {
+      navigator.clipboard.writeText(window.location.href);
+      alert('Invitation link copied to clipboard!');
+    }
+  };
+
   useEffect(() => {
     // Generate door stars
     const doorStarsContainer = document.getElementById('doorStars');
@@ -209,6 +228,12 @@ export default function App() {
           </div>
           <div style={{ marginTop: '30px', textAlign: 'center', maxWidth: '600px', fontStyle: 'italic', fontSize: '1.2rem', color: 'var(--text-dim)' }} data-anim="fade">
             Your gracious presence and blessings will make this joyous occasion truly memorable.
+          </div>
+
+          <div style={{ marginTop: '50px', textAlign: 'center' }} data-anim="fade">
+            <button className="share-btn" onClick={handleShare}>
+              💌 Share Invitation
+            </button>
           </div>
         </section>
 
