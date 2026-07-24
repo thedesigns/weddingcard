@@ -1,0 +1,149 @@
+/* ================================================================
+   NEW MAROON PAPER GATEFOLD STYLES (SOFT FULL SCREEN FLIP)
+   ================================================================ */
+
+.css-door-wrapper {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  display: flex;
+  justify-content: center;
+  background-color: transparent;
+  z-index: 1000;
+  perspective: 2500px; /* Deeper perspective for a softer 3D effect */
+  overflow: hidden;
+  transition: opacity 0.8s ease;
+}
+
+.css-door-wrapper.opened {
+  pointer-events: none;
+}
+
+.css-door-panel {
+  width: 50vw; /* Exactly half screen width each, no max-width */
+  height: 100vh;
+  background-color: #482531;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  transform-style: preserve-3d;
+  /* Very soft, slightly delayed organic cubic-bezier for a paper feel */
+  transition: transform 2.2s cubic-bezier(0.25, 1, 0.3, 1), opacity 2.2s ease;
+  
+  /* Subtle Islamic Pattern Watermark */
+  background-image: repeating-linear-gradient(45deg, rgba(226,194,117,0.03) 0, rgba(226,194,117,0.03) 2px, transparent 2px, transparent 40px),
+                    repeating-linear-gradient(-45deg, rgba(226,194,117,0.03) 0, rgba(226,194,117,0.03) 2px, transparent 2px, transparent 40px);
+}
+
+.css-door-left {
+  /* Soft thin center split line only, no thick rigid borders */
+  border-right: 1px solid rgba(226,194,117, 0.4);
+  transform-origin: left center;
+}
+
+.css-door-right {
+  /* Soft thin center split line only */
+  border-left: 1px solid rgba(226,194,117, 0.4);
+  transform-origin: right center;
+}
+
+/* Rolling Scroll Animations */
+.css-door-left.flip-left {
+  transform: scaleX(0); /* Rolls up to the left edge */
+  opacity: 1; /* A real scroll doesn't fade, it just rolls away! */
+}
+
+.css-door-right.flip-right {
+  transform: scaleX(0); /* Rolls up to the right edge */
+  opacity: 1;
+}
+
+/* Individual Door Content */
+.door-content-single {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  /* Fade out text faster than the paper itself so it fades elegantly */
+  transition: opacity 1s ease;
+}
+
+.opened .door-content-single {
+  opacity: 0;
+}
+
+.door-title-small {
+  font-family: var(--f-cinzel);
+  font-size: 14px;
+  color: #e2c275;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  opacity: 0.9;
+  text-align: center;
+}
+
+.door-title-large {
+  font-family: 'Pinyon Script', cursive;
+  font-size: clamp(40px, 8vw, 100px); /* Slightly larger for Pinyon Script */
+  color: #e2c275;
+  line-height: 1.1;
+  text-shadow: 0 4px 15px rgba(0,0,0,0.6);
+  text-align: center;
+}
+
+.door-date-badge {
+  position: absolute;
+  top: calc(50% + 140px); /* Positioned below the large names */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #482531;
+  border: 1px solid rgba(226,194,117, 0.6);
+  color: #e2c275;
+  padding: 10px 35px;
+  border-radius: 30px;
+  font-family: var(--f-cinzel);
+  font-size: 14px;
+  letter-spacing: 3px;
+  z-index: 20;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+.door-center-heart {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #e2c275;
+  font-size: 32px;
+  z-index: 20;
+  text-shadow: 0 0 20px rgba(226,194,117, 0.8);
+  animation: heartbeat 2.5s infinite ease-in-out;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.15); }
+}
+
+.door-tap-prompt {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(226,194,117, 0.7); /* Softer prompt */
+  font-family: var(--f-cinzel);
+  font-size: 14px;
+  letter-spacing: 2px;
+  animation: pulseOpacity 3s infinite ease-in-out; /* Softer pulse */
+  white-space: nowrap;
+}
+
+@keyframes pulseOpacity {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
