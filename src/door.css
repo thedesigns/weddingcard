@@ -111,6 +111,14 @@
   letter-spacing: 3px;
   z-index: 20;
   box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .door-date-badge {
+    padding: 10px 20px;
+    font-size: 13px;
+  }
 }
 
 .door-center-heart {
