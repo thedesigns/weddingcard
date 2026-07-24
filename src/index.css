@@ -573,7 +573,7 @@ a { text-decoration:none; color:inherit; }
   font-size:clamp(48px,12vw,76px); line-height:1.15; margin-bottom:4px;
 }
 .bride-script { color:var(--crimson); }
-.groom-script { color:var(--text-mid); }
+.groom-script { color:var(--crimson); }
 .card-rule { height:1px; width:50%; margin:0 auto 24px; border-radius:1px; }
 .bride-rule { background:linear-gradient(to right,transparent,var(--crimson),transparent); }
 .groom-rule { background:linear-gradient(to right,transparent,var(--gold-mid),transparent); }
