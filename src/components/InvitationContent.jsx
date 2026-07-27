@@ -1,4 +1,5 @@
 import React from 'react';
+import AddCalendarButton from './AddCalendarButton';
 
 export default function InvitationContent({ isVisible }) {
   return (
@@ -65,6 +66,7 @@ export default function InvitationContent({ isVisible }) {
         <div className="event-info">
           <span>📍</span> JHSS AUDITORIUM<br />Thandekkad, Kerala
         </div>
+        <AddCalendarButton />
       </div>
 
       <div className="sharing-happiness">

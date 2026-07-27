@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import DoorScene from './components/DoorScene';
+import AddCalendarButton from './components/AddCalendarButton';
+
 export default function App() {
   const [opened, setOpened] = useState(false);
   const [showMain, setShowMain] = useState(false);
@@ -160,6 +162,7 @@ export default function App() {
                   <div className="ev-vname">JHSS Auditorium</div>
                   <div className="ev-vsub">Thandekkad, Kerala</div>
                   <div className="ev-time">⏰ &nbsp;06:00 PM – 09:00 PM</div>
+                  <AddCalendarButton />
                 </div>
                 <div className="neon-rim recep-rim"></div>
               </div>
